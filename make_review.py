@@ -33,7 +33,10 @@ def parse_args(argv=None):
         "--margin", type=int, default=10,
         help="extra pixels kept around each highlight (default: 10)",
     )
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.margin < 0:
+        parser.error("--margin must be 0 or more")
+    return args
 
 
 def make_review(photo, out_dir="output", margin=10):
