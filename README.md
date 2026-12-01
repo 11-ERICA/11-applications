@@ -1,6 +1,4 @@
-# 11-applications
-
-# hilite CLI
+# 11-applications (hilite CLI)
 
 필기 사진을 터미널에서 처리해 읽기 좋게 보정한 전체 사진과 노란 형광펜 부분을 모은 복습용 이미지를 만드는 프로그램입니다.
 
@@ -8,18 +6,18 @@
 
 ## 1. What it does
 
-노란 형광펜 표시가 있는 필기나 유인물 컬러 사진 한 장을 입력받아 다음 두 파일을 생성할 예정입니다.
+노란 형광펜 표시가 있는 필기나 유인물 컬러 사진 한 장을 입력받아 다음 두 파일을 생성합니다. 
 
 1. **보정한 전체 문서 (`output/enhanced.png`)**  
    밝기와 대비를 조절해 글씨를 읽기 쉽게 만든 이미지입니다.
 2. **복습용 이미지 (`output/review.png`)**  
    노란 형광펜으로 표시한 곳을 여백과 함께 잘라, 원본에 나온 순서대로 위에서 아래로 붙인 이미지입니다.
 
-노란 형광펜 표시를 찾지 못하면 보정한 전체 문서만 저장하고 터미널에 안내 메시지를 표시할 예정입니다.
+노란 형광펜 표시를 찾지 못하면 보정한 전체 문서만 저장하고 터미널에 안내 메시지를 표시합니다. 
 
 ## 2. Installation
 
-Python 3.10 이상이 필요합니다. `requirements.txt`가 `main`에 반영된 뒤, `11-applications` 폴더에서 아래 명령으로 의존성을 설치합니다.
+Python 3.10 이상이 필요합니다. `11-applications` 폴더에서 아래 명령으로 의존성을 설치합니다.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -27,13 +25,19 @@ python -m pip install -r requirements.txt
 
 ## 3. Quick start
 
-아래는 구현 예정인 실행 예시입니다. `make_review.py`가 구현되면 `11-applications` 폴더에 `notes.jpg`를 넣고 다음 명령을 실행합니다.
+## 3. Quick start
 
-```bash
+`11-applications` 폴더에 형광펜 사진(예: `notes.jpg`)을 넣고 실행합니다.
 python make_review.py notes.jpg --out output --margin 10
-```
 
-`--out`은 결과를 저장할 폴더를, `--margin`은 형광펜 영역을 자를 때 남길 여백의 픽셀 수를 지정합니다. 처리 결과는 `output` 폴더에서 확인할 수 있습니다.
+
+- `--out`: 결과를 저장할 폴더 (기본값 `output`)
+- `--margin`: 형광펜 영역 둘레에 남길 여백 픽셀 수 (기본값 10)
+
+실행하면 터미널에 찾은 형광펜 개수가 나오고, `output/enhanced.png`와 `output/review.png`가 생깁니다.
+Saved enhanced image: output/enhanced.png
+Found 2 highlight(s).
+Saved review sheet: output/review.png
 
 ## 4. Dependencies
 
@@ -48,9 +52,11 @@ python make_review.py notes.jpg --out output --margin 10
 - 노란 형광펜이 있는 사진을 입력하면 `output/enhanced.png`와 `output/review.png`가 생성되는지 확인합니다.
 - 노란 형광펜이 없는 사진을 입력하면 보정본만 저장되고 안내 메시지가 표시되는지 확인합니다.
 - 존재하지 않는 경로나 이미지로 읽을 수 없는 파일을 입력하면 오류 메시지가 표시되는지 확인합니다.
+-`--margin`에 음수를 넣으면 `Error: margin must be 0 or more` 오류 메시지가 표시되는지 확인합니다.
 
 이미지 처리 함수별 테스트는 [team11-project의 테스트 폴더](https://github.com/11-ERICA/team11-project/tree/main/tests)에서 관리합니다.
 
+ 
 ## 6. Documentation
 
 터미널에서 프로그램을 설치하고 실행하는 방법은 이 문서에서 확인할 수 있습니다. 이미지 처리 코드와 함수별 사용법은 아래에 정리되어 있습니다.
