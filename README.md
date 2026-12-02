@@ -33,6 +33,7 @@ python make_review.py notes.jpg --out output --margin 10
 
 - `--out`: 결과를 저장할 폴더 (기본값 `output`)
 - `--margin`: 형광펜 영역 둘레에 남길 여백 픽셀 수 (기본값 10)
+- `--json`: 찾은 형광펜 영역의 개수와 좌표를 `result.json`으로도 저장
 
 실행하면 터미널에 찾은 형광펜 개수가 나오고, `output/enhanced.png`와 `output/review.png`가 생깁니다. 형광펜이 없는 사진에서는 `review.png` 없이 `enhanced.png`만 저장됩니다.
 
