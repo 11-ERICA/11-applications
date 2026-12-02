@@ -1,6 +1,7 @@
 """Turn one photo of highlighted notes into an enhanced copy and a review sheet."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -33,6 +34,7 @@ def parse_args(argv=None):
         "--margin", type=int, default=10,
         help="extra pixels kept around each highlight (default: 10)",
     )
+    parser.add_argument("--json", action="store_true", help="also save a summary to result.json")
     args = parser.parse_args(argv)
     if args.margin < 0:
         parser.error("--margin must be 0 or more")
@@ -49,8 +51,9 @@ def make_review(photo, out_dir="output", margin=10):
         margin (int): Extra pixels kept around each highlight.
 
     Returns:
-        result (dict): ``enhanced`` (str), ``review`` (str or None) and
-            ``count`` (int, number of highlights found).
+        result (dict): ``enhanced`` (str), ``review`` (str or None),
+            ``count`` (int, number of highlights found) and ``boxes``
+            (list of (left, top, right, bottom) tuples, one per highlight).
 
     Raises:
         FileNotFoundError: If the photo does not exist.
@@ -70,12 +73,40 @@ def make_review(photo, out_dir="output", margin=10):
 
     # 형광펜이 없으면 보정본만 저장하고 끝 (make_review_sheet는 빈 목록이면 오류)
     if not boxes:
-        return {"enhanced": str(enhanced_path), "review": None, "count": 0}
+        return {"enhanced": str(enhanced_path), "review": None, "count": 0, "boxes": []}
 
     # 4) 보정본에서 형광펜 부분 잘라내기 → 5) 위→아래로 붙여 저장
     crops = crop_regions(enhanced, boxes, margin=margin)
     review_path = make_review_sheet(crops, out / "review.png")
-    return {"enhanced": str(enhanced_path), "review": review_path, "count": len(boxes)}
+    return {
+        "enhanced": str(enhanced_path),
+        "review": review_path,
+        "count": len(boxes),
+        "boxes": boxes,
+    }
+
+
+def save_result_json(photo, result, out_dir):
+    """Save the result of make_review as out_dir/result.json.
+
+    Args:
+        photo (str): Path to the photo.
+        result (dict): The dict returned by ``make_review``.
+        out_dir (str): Folder where result.json is saved.
+
+    Returns:
+        path (str): Path to the saved JSON file.
+    """
+    data = {
+        "photo": str(photo),
+        "count": result["count"],
+        "boxes": [list(box) for box in result["boxes"]],
+        "enhanced": result["enhanced"],
+        "review": result["review"],
+    }
+    path = Path(out_dir) / "result.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return str(path)
 
 
 def main(argv=None):
@@ -97,6 +128,8 @@ def main(argv=None):
     else:
         print(f"Found {result['count']} highlight(s).")
         print(f"Saved review sheet: {result['review']}")
+    if args.json:
+        print(f"Saved summary: {save_result_json(args.photo, result, args.out)}")
     return 0
 
 
