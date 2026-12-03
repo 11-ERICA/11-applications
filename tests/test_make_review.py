@@ -1,0 +1,77 @@
+
+import pytest
+from PIL import Image
+
+from make_review import make_review, parse_args, main
+
+
+def test_make_review_without_highlights(tmp_path, monkeypatch):
+    image = Image.new("RGB", (100, 100), "white")
+
+    monkeypatch.setattr("make_review.load_image", lambda photo: image)
+    monkeypatch.setattr("make_review.find_highlights", lambda img: [])
+    monkeypatch.setattr("make_review.enhance_document", lambda img: img)
+
+    result = make_review("sample.jpg", tmp_path)
+
+    assert result["count"] == 0
+    assert result["review"] is None
+    assert (tmp_path / "enhanced.png").exists()
+    assert not (tmp_path / "review.png").exists()
+
+
+def test_make_review_with_highlights(tmp_path, monkeypatch):
+    image = Image.new("RGB", (100, 100), "white")
+    boxes = [(10, 10, 30, 30)]
+
+    monkeypatch.setattr("make_review.load_image", lambda photo: image)
+    monkeypatch.setattr("make_review.find_highlights", lambda img: boxes)
+    monkeypatch.setattr("make_review.enhance_document", lambda img: img)
+    monkeypatch.setattr(
+        "make_review.crop_regions",
+        lambda img, found, margin: [Image.new("RGB", (20, 20), "yellow")]
+    )
+    def fake_make_review_sheet(crops, path):
+        path.write_text("mock review")
+        return str(path)
+
+    monkeypatch.setattr(
+        "make_review.make_review_sheet",
+        fake_make_review_sheet
+    )
+
+    result = make_review("sample.jpg", tmp_path)
+
+    assert result["count"] == 1
+    assert result["review"] is not None
+    assert (tmp_path / "enhanced.png").exists()
+    assert (tmp_path / "review.png").exists()
+
+
+def test_missing_photo(tmp_path, monkeypatch):
+    def raise_missing(photo):
+        raise FileNotFoundError(photo)
+
+    monkeypatch.setattr("make_review.load_image", raise_missing)
+
+    with pytest.raises(FileNotFoundError):
+        make_review("missing.jpg", tmp_path)
+
+
+def test_negative_margin():
+    with pytest.raises(SystemExit):
+        parse_args(["sample.jpg", "--margin", "-1"])
+
+
+def test_main_missing_photo(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        "make_review.make_review",
+        lambda *args: (_ for _ in ()).throw(FileNotFoundError())
+    )
+
+    result = main(["missing.jpg", "--out", str(tmp_path)])
+
+    captured = capsys.readouterr()
+
+    assert result == 1
+    assert "Error: file not found" in captured.err
