@@ -43,6 +43,19 @@ Found 2 highlight(s).
 Saved review sheet: output/review.png
 ```
 
+### Process a folder of photos
+
+You can process all supported photos in a folder:
+
+```bash
+python make_review.py photos/ --out output
+```
+
+Supported formats are `.jpg`, `.jpeg`, and `.png`.
+
+Each photo is processed separately and saved in its own
+subfolder inside the output directory.
+
 ## 4. Dependencies
 
 | **패키지** | **용도** |
