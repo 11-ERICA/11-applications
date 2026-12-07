@@ -75,3 +75,32 @@ def test_main_missing_photo(tmp_path, monkeypatch, capsys):
 
     assert result == 1
     assert "Error: file not found" in captured.err
+
+def save_yellow_page(path, highlights=()):
+    """Save a white page with yellow highlight boxes, for the --json tests."""
+    page = Image.new("RGB", (400, 300), "white")
+    for box in highlights:
+        page.paste((255, 240, 60), box)
+    page.save(path)
+    return path
+
+
+def test_json_saves_boxes(tmp_path):
+    import json
+    photo = save_yellow_page(tmp_path / "notes.png", [(50, 100, 200, 120)])
+    out = tmp_path / "output"
+    assert main([str(photo), "--out", str(out), "--json"]) == 0
+    data = json.loads((out / "result.json").read_text(encoding="utf-8"))
+    assert data["count"] == 1
+    assert len(data["boxes"]) == 1
+
+
+def test_json_without_highlights(tmp_path):
+    import json
+    photo = save_yellow_page(tmp_path / "blank.png")
+    out = tmp_path / "output"
+    assert main([str(photo), "--out", str(out), "--json"]) == 0
+    data = json.loads((out / "result.json").read_text(encoding="utf-8"))
+    assert data["count"] == 0
+    assert data["boxes"] == []
+    assert data["review"] is None
