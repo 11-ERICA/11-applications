@@ -23,6 +23,7 @@ def parse_args(argv=None):
     Args:
         argv (list[str] | None): Command-line words. ``None`` means
             ``sys.argv[1:]``.
+
     Returns:
         args (argparse.Namespace): ``photo``, ``out`` and ``margin``.
     """
