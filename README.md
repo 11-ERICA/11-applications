@@ -82,13 +82,12 @@ python -m pytest
 
 테스트는 다음 동작을 확인합니다.
 
-- 노란 형광펜이 있는 사진을 입력하면 `output/enhanced.png`와 `output/review.png`가 생성됩니다.
-- 노란 형광펜이 없는 사진을 입력하면 보정본만 저장되고 `No yellow highlights found, so no review sheet was made.`가 표시됩니다.
-- 존재하지 않는 경로를 입력하면 `Error: file not found: <경로>`가 표시됩니다.
-- `--margin`에 음수를 넣으면 `error: --margin must be 0 or more`가 표시됩니다.
-
-- 단일 사진과 폴더 입력에서 `--json`으로 결과 요약을 저장합니다.
-- 폴더 입력에서는 사진별 결과가 각각 저장됩니다.
+- 노란 형광펜이 있는 사진을 입력하면 `enhanced.png`와 `review.png`가 생성됩니다.
+- 노란 형광펜이 없는 사진을 입력하면 `enhanced.png`만 저장되고 `review.png`는 생성되지 않습니다.
+- 존재하지 않는 경로를 입력하면 `Error: file not found`가 표시되고 종료 코드 1로 끝납니다.
+- `--margin`에 음수를 넣으면 오류로 종료됩니다.
+- 사진 한 장에 `--json`을 붙이면 `result.json`에 형광펜 개수와 좌표가 저장됩니다.
+- 폴더를 입력하면 사진별 결과 폴더가 각각 만들어지고, 사진이 아닌 파일은 건너뜁니다.
 
 이미지 처리 함수별 테스트는 [team11-project의 테스트 폴더](https://github.com/11-ERICA/team11-project/tree/main/tests)에서 관리합니다.
 
