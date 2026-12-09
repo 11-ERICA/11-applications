@@ -6,7 +6,6 @@ import sys
 from pathlib import Path
 
 # 처리 코드는 여기 없음. 라이브러리(team11-project)에서 가져다 쓰기만 함
-
 from hilite import (
     crop_regions,
     enhance_document,
