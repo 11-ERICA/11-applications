@@ -187,6 +187,7 @@ def main(argv=None):
         print(f"Error: file not found: {args.photo}", file=sys.stderr)
         return 1
     except ValueError as e:
+        # 이미지가 아닌 파일, 음수 margin 등
         print(f"Error: {e}", file=sys.stderr)
         return 1
 
