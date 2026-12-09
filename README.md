@@ -6,7 +6,7 @@
 
 ## 1. What it does
 
-노란 형광펜 표시가 있는 필기나 유인물 컬러 사진 한 장을 입력받아 다음 두 파일을 생성합니다.
+노란 형광펜 표시가 있는 필기나 유인물 컬러 사진 한 장 또는 사진이 들어 있는 폴더를 입력받아 사진마다 다음 두 파일을 생성합니다.
 
 1. **보정한 전체 문서 (`output/enhanced.png`)**  
    밝기와 대비를 조절해 글씨를 읽기 쉽게 만든 이미지입니다.
@@ -23,12 +23,14 @@ Python 3.10 이상이 필요합니다. `11-applications` 폴더에서 아래 명
 python -m pip install -r requirements.txt
 ```
 
+이 명령은 TestPyPI에서 `hilite==0.2.0`을 설치합니다.
+
 ## 3. Quick start
 
-`11-applications` 폴더에 형광펜 사진(예: `notes.jpg`)을 넣고 실행합니다.
+저장소 루트에서 예시 필기 사진을 처리합니다.
 
 ```bash
-python make_review.py notes.jpg --out output --margin 10
+python make_review.py examples/notes.jpg --out output --margin 10
 ```
 
 - `--out`: 결과를 저장할 폴더 (기본값 `output`)
@@ -43,17 +45,21 @@ Found 2 highlight(s).
 Saved review sheet: output/review.png
 ```
 
+| 입력 | 보정본 | 복습용 이미지 |
+| --- | --- | --- |
+| ![입력 사진](examples/notes.jpg) | ![보정본](examples/output_sample/enhanced.png) | ![복습용 이미지](examples/output_sample/review.png) |
+
 ### 폴더 안의 사진 처리하기
 
-폴더에 있는 여러 사진을 한 번에 처리할 수 있다.
+폴더에 있는 여러 사진을 한 번에 처리할 수 있습니다.
 
-지원 형식은 `.jpg`, `.jpeg`, `.png`이며, 파일 이름순으로 처리한다. 각 사진의 결과는 `output/사진파일명/` 폴더에 저장된다.
+지원 형식은 `.jpg`, `.jpeg`, `.png`이며, 파일 이름순으로 처리합니다. 각 사진의 결과는 `output/<파일명과 확장자>/` 폴더에 저장됩니다. 예를 들어 `notes.jpg`의 결과는 `output/notes.jpg/`에 저장됩니다.
 
 ```bash
 python make_review.py path/to/photo_folder --out output
 ```
 
-`--json` 옵션을 추가하면 각 사진의 처리 결과를 `result.json`으로 저장한다.
+`--json` 옵션을 추가하면 각 사진의 처리 결과를 결과 폴더의 `result.json`에 저장합니다.
 
 ```bash
 python make_review.py path/to/photo_folder --out output --json
@@ -63,16 +69,26 @@ python make_review.py path/to/photo_folder --out output --json
 
 | **패키지** | **용도** |
 | --- | --- |
-| `hilite` | 사진 읽기, 형광펜 탐지, 문서 보정, 영역 자르기 및 복습용 이미지 생성 |
+| `hilite==0.2.0` (TestPyPI) | 사진 읽기, 형광펜 탐지, 문서 보정, 영역 자르기 및 복습용 이미지 생성 |
 
 ## 5. Tests
 
-직접 실행해 다음 동작을 확인했습니다.
+저장소 루트에서 테스트를 실행합니다.
+
+```bash
+python -m pip install pytest
+python -m pytest
+```
+
+테스트는 다음 동작을 확인합니다.
 
 - 노란 형광펜이 있는 사진을 입력하면 `output/enhanced.png`와 `output/review.png`가 생성됩니다.
 - 노란 형광펜이 없는 사진을 입력하면 보정본만 저장되고 `No yellow highlights found, so no review sheet was made.`가 표시됩니다.
 - 존재하지 않는 경로를 입력하면 `Error: file not found: <경로>`가 표시됩니다.
 - `--margin`에 음수를 넣으면 `error: --margin must be 0 or more`가 표시됩니다.
+
+- 단일 사진과 폴더 입력에서 `--json`으로 결과 요약을 저장합니다.
+- 폴더 입력에서는 사진별 결과가 각각 저장됩니다.
 
 이미지 처리 함수별 테스트는 [team11-project의 테스트 폴더](https://github.com/11-ERICA/team11-project/tree/main/tests)에서 관리합니다.
 
@@ -85,7 +101,7 @@ python make_review.py path/to/photo_folder --out output --json
 
 ## 7. Release
 
-첫 버전 개발 중입니다.
+이 앱은 [hilite v0.2.0](https://github.com/11-ERICA/team11-project/releases/tag/v0.2.0)을 사용합니다.
 
 ## 8. Team
 
