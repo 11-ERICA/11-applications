@@ -123,7 +123,7 @@ def make_reviews_in_folder(folder, out_dir="output", margin=10, save_json=False)
         save_json (bool): Whether to save a result.json for each photo.
 
     Returns:
-        int: Exit code (1 if any photo failed, otherwise 0).
+        exit_code (int): 1 if any photo failed, otherwise 0.
     """
     folder = Path(folder)
     photos = sorted(
