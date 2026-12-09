@@ -75,3 +75,15 @@ def test_main_missing_photo(tmp_path, monkeypatch, capsys):
 
     assert result == 1
     assert "Error: file not found" in captured.err
+def test_folder_makes_results_per_photo(tmp_path):
+    photos = tmp_path / "photos"
+    photos.mkdir()
+    save_yellow_page(photos / "a.png", [(50, 100, 200, 120)])
+    save_yellow_page(photos / "b.jpg")
+    (photos / "memo.txt").write_text("not a photo")
+
+    out = tmp_path / "output"
+    assert main([str(photos), "--out", str(out)]) == 0
+    assert (out / "a.png" / "review.png").exists()
+    assert (out / "b.jpg" / "enhanced.png").exists()
+    assert not (out / "memo.txt").exists()
