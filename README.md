@@ -88,3 +88,16 @@ Saved review sheet: output/review.png
 ## 9. License
 
 MIT 라이선스입니다. [LICENSE](./LICENSE)를 참고하세요.
+
+
+## Processing a folder of photos
+
+Process multiple photos with one command:
+
+    python make_review.py path/to/photo_folder --out output
+
+Supported formats: `.jpg`, `.jpeg`, `.png`. Photos are processed alphabetically. Each photo gets its own folder under `output/<photo filename>/`.
+
+Add `--json` to save a `result.json` summary for each photo:
+
+    python make_review.py path/to/photo_folder --out output --json
