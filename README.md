@@ -43,6 +43,22 @@ Found 2 highlight(s).
 Saved review sheet: output/review.png
 ```
 
+### 폴더 안의 사진 처리하기
+
+폴더에 있는 여러 사진을 한 번에 처리할 수 있다.
+
+지원 형식은 `.jpg`, `.jpeg`, `.png`이며, 파일 이름순으로 처리한다. 각 사진의 결과는 `output/사진파일명/` 폴더에 저장된다.
+
+```bash
+python make_review.py path/to/photo_folder --out output
+```
+
+`--json` 옵션을 추가하면 각 사진의 처리 결과를 `result.json`으로 저장한다.
+
+```bash
+python make_review.py path/to/photo_folder --out output --json
+```
+
 ## 4. Dependencies
 
 | **패키지** | **용도** |

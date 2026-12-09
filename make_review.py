@@ -14,6 +14,8 @@ from hilite import (
     make_review_sheet,
 )
 
+PHOTO_TYPES = {".jpg", ".jpeg", ".png"}
+
 
 def parse_args(argv=None):
     """Read the photo path and options from the command line.
@@ -28,7 +30,10 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description="Make an enhanced copy and a review sheet from a photo of highlighted notes."
     )
-    parser.add_argument("photo", help="path to a color photo with yellow highlights")
+    parser.add_argument(
+        "photo",
+        help="path to a photo or a folder containing photos",
+    )
     parser.add_argument("--out", default="output", help="folder for the results (default: output)")
     parser.add_argument(
         "--margin", type=int, default=10,
@@ -109,9 +114,73 @@ def save_result_json(photo, result, out_dir):
     return str(path)
 
 
+def make_reviews_in_folder(folder, out_dir="output", margin=10, save_json=False):
+    """Process every supported photo in a folder.
+
+    Args:
+        folder (str): Folder containing photos to process.
+        out_dir (str): Parent folder for the per-photo result folders.
+        margin (int): Extra pixels kept around each highlight.
+        save_json (bool): Whether to save a result.json for each photo.
+
+    Returns:
+        exit_code (int): 1 if any photo failed, otherwise 0.
+    """
+    folder = Path(folder)
+    photos = sorted(
+        (
+            p for p in folder.iterdir()
+            if p.is_file() and p.suffix.lower() in PHOTO_TYPES
+        ),
+        key=lambda p: p.name.lower(),
+    )
+
+    if not photos:
+        print("No supported photos found in the folder.")
+        return 0
+
+    success_count = 0
+    failure_count = 0
+
+    for photo in photos:
+        photo_out = Path(out_dir) / photo.name
+        try:
+            result = make_review(photo, photo_out, margin)
+            if save_json:
+                json_path = save_result_json(photo, result, photo_out)
+        except (FileNotFoundError, ValueError, OSError) as e:
+            print(f"Error processing {photo.name}: {e}", file=sys.stderr)
+            failure_count += 1
+            continue
+
+        success_count += 1
+        print(f"Processed: {photo.name}")
+        print(f"  Saved enhanced image: {result['enhanced']}")
+
+        if result["review"] is None:
+            print("  No yellow highlights found.")
+        else:
+            print(f"  Found {result['count']} highlight(s).")
+            print(f"  Saved review sheet: {result['review']}")
+
+        if save_json:
+            print(f"  Saved summary: {json_path}")
+
+    print(f"Successfully processed: {success_count}")
+    print(f"Failed to process: {failure_count}")
+
+    return 1 if failure_count else 0
+
+
 def main(argv=None):
     """Command-line entry point. Returns the exit code."""
     args = parse_args(argv)
+
+    if Path(args.photo).is_dir():
+        return make_reviews_in_folder(
+            args.photo, args.out, args.margin, args.json
+        )
+
     try:
         result = make_review(args.photo, args.out, args.margin)
     except FileNotFoundError:
