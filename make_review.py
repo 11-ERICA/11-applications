@@ -195,10 +195,8 @@ def main(argv=None):
     else:
         print(f"Found {result['count']} highlight(s).")
         print(f"Saved review sheet: {result['review']}")
-
     if args.json:
         print(f"Saved summary: {save_result_json(args.photo, result, args.out)}")
-
     return 0
 
 
