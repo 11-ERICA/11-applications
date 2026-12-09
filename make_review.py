@@ -82,7 +82,6 @@ def make_review(photo, out_dir="output", margin=10):
     # 4) 보정본에서 형광펜 부분 잘라내기 → 5) 위→아래로 붙여 저장
     crops = crop_regions(enhanced, boxes, margin=margin)
     review_path = make_review_sheet(crops, out / "review.png")
-
     return {
         "enhanced": str(enhanced_path),
         "review": review_path,
