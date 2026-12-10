@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 # 처리 코드는 여기 없음. 라이브러리(team11-project)에서 가져다 쓰기만 함
@@ -40,6 +41,14 @@ def parse_args(argv=None):
         help="extra pixels kept around each highlight (default: 10)",
     )
     parser.add_argument("--json", action="store_true", help="also save a summary to result.json")
+    try:
+        hilite_version = version("hilite")
+    except PackageNotFoundError:
+        hilite_version = "unknown"
+    parser.add_argument(
+        "--version", action="version", version=f"hilite {hilite_version}",
+        help="show the installed hilite version and exit",
+    )
     args = parser.parse_args(argv)
     if args.margin < 0:
         parser.error("--margin must be 0 or more")
