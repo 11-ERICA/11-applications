@@ -59,6 +59,12 @@ python make_review.py path/to/photo_folder --out output
 python make_review.py path/to/photo_folder --out output --json
 ```
 
+### 실제 실행 예시
+
+| 원본 사진 | 보정한 전체 문서 | 형광펜 복습용 이미지 |
+| --- | --- | --- |
+| ![원본 사진](examples/notes.jpg) | ![보정한 전체 문서](examples/enhanced.png) | ![형광펜 복습용 이미지](examples/review.png) |
+
 ## 4. Dependencies
 
 | **패키지** | **용도** |
