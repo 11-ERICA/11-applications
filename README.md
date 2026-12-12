@@ -30,19 +30,19 @@ python -m pip install -r requirements.txt
 저장소 루트에서 예시 필기 사진을 처리합니다.
 
 ```bash
-python make_review.py examples/notes.jpg --out output --margin 10
+python make_review.py examples/notes.jpg --out examples/output_sample --margin 20
 ```
 
 - `--out`: 결과를 저장할 폴더 (기본값 `output`)
 - `--margin`: 형광펜 영역 둘레에 남길 여백 픽셀 수 (기본값 10)
 - `--json`: 찾은 형광펜 영역의 개수와 좌표를 `result.json`으로도 저장
 
-실행하면 터미널에 찾은 형광펜 개수가 나오고, `output/enhanced.png`와 `output/review.png`가 생깁니다. 형광펜이 없는 사진에서는 `review.png` 없이 `enhanced.png`만 저장됩니다.
+실행하면 터미널에 찾은 형광펜 개수가 나오고, `examples/output_sample/enhanced.png`와 `examples/output_sample/review.png`가 생깁니다. 형광펜이 없는 사진에서는 `review.png` 없이 `enhanced.png`만 저장됩니다.
 
 ```text
-Saved enhanced image: output/enhanced.png
-Found 2 highlight(s).
-Saved review sheet: output/review.png
+Saved enhanced image: examples/output_sample/enhanced.png
+Found 8 highlight(s).
+Saved review sheet: examples/output_sample/review.png
 ```
 
 | 입력 | 보정본 | 복습용 이미지 |
