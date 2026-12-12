@@ -53,16 +53,33 @@ Saved review sheet: output/review.png
 
 폴더에 있는 여러 사진을 한 번에 처리할 수 있습니다.
 
-지원 형식은 `.jpg`, `.jpeg`, `.png`이며, 파일 이름순으로 처리합니다. 각 사진의 결과는 `output/<파일명과 확장자>/` 폴더에 저장됩니다. 예를 들어 `notes.jpg`의 결과는 `output/notes.jpg/`에 저장됩니다.
+지원 형식은 `.jpg`, `.jpeg`, `.png`이며, 파일 이름순으로 처리합니다. 각 사진의 결과는 `output/<파일명과 확장자>/` 폴더에 저장됩니다. 예를 들어 `notes_01.jpg`의 결과는 `output/notes_01.jpg/`에 저장됩니다.
+
+저장소의 `examples/demo_notes` 폴더에는 형광펜을 2줄, 3줄 칠한 예시 필기 사진 2장이 들어 있습니다.
 
 ```bash
-python make_review.py path/to/photo_folder --out output
+python make_review.py examples/demo_notes --out output
 ```
 
 `--json` 옵션을 추가하면 각 사진의 처리 결과를 결과 폴더의 `result.json`에 저장합니다.
 
 ```bash
-python make_review.py path/to/photo_folder --out output --json
+python make_review.py examples/demo_notes --out output --json
+```
+
+```text
+Processed: notes_01.jpg
+  Saved enhanced image: output/notes_01.jpg/enhanced.png
+  Found 2 highlight(s).
+  Saved review sheet: output/notes_01.jpg/review.png
+  Saved summary: output/notes_01.jpg/result.json
+Processed: notes_02.jpg
+  Saved enhanced image: output/notes_02.jpg/enhanced.png
+  Found 3 highlight(s).
+  Saved review sheet: output/notes_02.jpg/review.png
+  Saved summary: output/notes_02.jpg/result.json
+Successfully processed: 2
+Failed to process: 0
 ```
 
 ## 4. Dependencies
