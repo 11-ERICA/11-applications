@@ -17,13 +17,17 @@
 
 ## 2. Installation
 
-Python 3.10 이상이 필요합니다. `11-applications` 폴더에서 아래 명령으로 의존성을 설치합니다.
+Python 3.10 이상이 필요합니다. 저장소를 내려받고 가상환경을 만든 뒤 의존성을 설치합니다.
 
 ```bash
+git clone https://github.com/11-ERICA/11-applications.git
+cd 11-applications
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-이 명령은 TestPyPI에서 `hilite==0.2.0`을 설치합니다.
+이 명령은 TestPyPI에서 `hilite==0.2.0`을 설치합니다. 설치된 버전은 `python make_review.py --version`으로 확인할 수 있고, `hilite 0.2.0`이 나와야 합니다.
 
 ## 3. Quick start
 
